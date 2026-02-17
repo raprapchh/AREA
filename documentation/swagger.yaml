@@ -1,0 +1,252 @@
+openapi: 3.0.3
+info:
+  title: AREA (Action–REAction) API — Minimal Version
+  version: 1.0.0
+  description: |
+    Simplified version of the AREA project API documentation.
+    This version does not include detailed schemas, only the endpoint structure.
+
+servers:
+  - url: http://localhost:8080
+
+tags:
+  - name: Users
+    description: User authentication and profile management
+  - name: Services
+    description: Service management and subscriptions
+  - name: Areas
+    description: Automation management (Action → Reaction)
+  - name: Hooks
+    description: Triggers and manual tests
+  - name: About
+    description: Server information
+
+paths:
+  /auth/register:
+    post:
+      tags: [Users]
+      summary: Register a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              email: user@example.com
+              username: jdoe
+              password: secret123
+      responses:
+        '201':
+          description: User successfully created
+        '400':
+          description: Bad request
+        '409':
+          description: Conflict (email already in use)
+        '500':
+          description: Server error
+
+  /auth/login:
+    post:
+      tags: [Users]
+      summary: User login (JWT)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              email: user@example.com
+              password: secret123
+      responses:
+        '200':
+          description: Authenticated, JWT token returned
+        '400':
+          description: Bad request
+        '401':
+          description: Invalid credentials
+
+  /api/users/profile:
+    get:
+      tags: [Users]
+      summary: Retrieve the logged-in user's profile
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: User information
+        '401':
+          description: Unauthorized
+        '404':
+          description: User not found
+    put:
+      tags: [Users]
+      summary: Update user profile
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              username: jane
+              first_name: Jane
+              last_name: Doe
+      responses:
+        '200':
+          description: Profile updated
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '404':
+          description: User not found
+
+  /api/services:
+    get:
+      tags: [Services]
+      summary: List all available services
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of services returned
+        '401':
+          description: Unauthorized
+
+  /api/services/{id}/subscribe:
+    post:
+      tags: [Services]
+      summary: Subscribe a user to a service
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Service identifier
+          schema:
+            type: string
+      responses:
+        '201':
+          description: Subscription created
+        '200':
+          description: Already subscribed
+        '401':
+          description: Unauthorized
+        '404':
+          description: Service not found
+
+  /api/services/{id}/unsubscribe:
+    delete:
+      tags: [Services]
+      summary: Unsubscribe from a service
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Service identifier
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Unsubscription successful
+        '401':
+          description: Unauthorized
+
+  /api/areas:
+    get:
+      tags: [Areas]
+      summary: List all user's AREAs
+      parameters:
+        - name: favorite
+          in: query
+          description: Filter only favorite AREAs
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: List of AREAs
+        '401':
+          description: Unauthorized
+    post:
+      tags: [Areas]
+      summary: Create a new AREA
+      requestBody:
+        required: true
+        content:
+          application/json:
+            example:
+              action_id: 1111-2222
+              reaction_id: 3333-4444
+              name: Save Gmail attachments
+              description: Save Gmail attachments to OneDrive
+      responses:
+        '201':
+          description: AREA created
+        '400':
+          description: Bad request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Missing service connection
+
+  /api/areas/{id}:
+    get:
+      tags: [Areas]
+      summary: Get details of a specific AREA
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: AREA details
+        '404':
+          description: Not found
+    delete:
+      tags: [Areas]
+      summary: Delete an AREA
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Deleted
+        '404':
+          description: Not found
+
+  /api/areas/{id}/trigger:
+    post:
+      tags: [Hooks]
+      summary: Manually trigger an AREA
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: AREA triggered
+        '401':
+          description: Unauthorized
+        '404':
+          description: AREA not found
+
+  /about.json:
+    get:
+      tags: [About]
+      summary: Server and service information
+      responses:
+        '200':
+          description: General information
+        '500':
+          description: Server error
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -1,0 +1,8 @@
+# Cypress
+cypress/screenshots/
+cypress/videos/
+cypress/downloads/*.crdownload
+
+# Logs
+*.log
+npm-debug.log*

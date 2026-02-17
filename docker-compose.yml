@@ -1,0 +1,74 @@
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: area_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    container_name: area_postgres
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@area.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "5050:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    container_name: area_pgadmin
+    depends_on:
+      - postgres
+
+  server:
+    build: ./server
+    ports:
+      - "8080:8080"
+    container_name: area_server
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:-password}
+      - DB_NAME=${DB_NAME:-area_db}
+      - DB_SSL_MODE=${DB_SSL_MODE:-disable}
+      - JWT_SECRET=${JWT_SECRET:-dev-secret-key-change-in-production}
+      - SERVER_PORT=${SERVER_PORT:-8080}
+      - SERVER_HOST=${SERVER_HOST:-0.0.0.0}
+      - TZ=Europe/Paris
+    depends_on:
+      - postgres
+    restart: unless-stopped
+
+  client_web:
+    build: ./client_web
+    ports:
+      - "8081:80"
+    container_name: area_client_web
+    depends_on:
+      - server
+      - client_mobile
+    volumes:
+      - common:/usr/share/nginx/html/apk
+
+  client_mobile:
+    build: ./client_mobile
+    container_name: area_client_mobile
+    environment:
+      - EXPO_PUBLIC_API_BASE_URL=${MOBILE_API_BASE_URL}
+    volumes:
+      - common:/apk
+    stdin_open: true
+    tty: true
+
+volumes:
+  postgres_data:
+  pgadmin_data:
+  common:

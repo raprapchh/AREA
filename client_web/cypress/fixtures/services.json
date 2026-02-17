@@ -1,0 +1,80 @@
+[
+  {
+    "id": "github",
+    "name": "GitHub",
+    "description": "Plateforme de développement collaboratif",
+    "icon": "github-icon.png",
+    "color": "#181717",
+    "actions": [
+      {
+        "id": "push",
+        "name": "Push sur un dépôt",
+        "description": "Se déclenche quand du code est poussé"
+      },
+      {
+        "id": "pull_request",
+        "name": "Nouvelle Pull Request",
+        "description": "Se déclenche à la création d'une PR"
+      },
+      {
+        "id": "issue",
+        "name": "Nouvelle Issue",
+        "description": "Se déclenche à la création d'une issue"
+      }
+    ],
+    "reactions": [
+      {
+        "id": "create_issue",
+        "name": "Créer une issue",
+        "description": "Crée une nouvelle issue"
+      },
+      {
+        "id": "comment",
+        "name": "Commenter",
+        "description": "Ajoute un commentaire"
+      }
+    ]
+  },
+  {
+    "id": "discord",
+    "name": "Discord",
+    "description": "Plateforme de communication",
+    "icon": "discord-icon.png",
+    "color": "#5865F2",
+    "actions": [
+      {
+        "id": "message_received",
+        "name": "Message reçu",
+        "description": "Se déclenche à la réception d'un message"
+      }
+    ],
+    "reactions": [
+      {
+        "id": "send_message",
+        "name": "Envoyer un message",
+        "description": "Envoie un message dans un canal"
+      }
+    ]
+  },
+  {
+    "id": "gmail",
+    "name": "Gmail",
+    "description": "Service d'email de Google",
+    "icon": "gmail-icon.png",
+    "color": "#EA4335",
+    "actions": [
+      {
+        "id": "new_email",
+        "name": "Nouvel email",
+        "description": "Se déclenche à la réception d'un email"
+      }
+    ],
+    "reactions": [
+      {
+        "id": "send_email",
+        "name": "Envoyer un email",
+        "description": "Envoie un email"
+      }
+    ]
+  }
+]

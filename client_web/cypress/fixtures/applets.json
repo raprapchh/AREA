@@ -1,0 +1,49 @@
+[
+  {
+    "id": "1",
+    "name": "Notification GitHub → Discord",
+    "description": "Envoie un message Discord à chaque push GitHub",
+    "action": {
+      "service": "github",
+      "type": "push",
+      "config": {
+        "repository": "my-repo"
+      }
+    },
+    "reaction": {
+      "service": "discord",
+      "type": "send_message",
+      "config": {
+        "channel": "dev-notifications",
+        "message": "Nouveau push sur {{repository}}"
+      }
+    },
+    "enabled": true,
+    "createdAt": "2025-01-15T10:30:00Z",
+    "updatedAt": "2025-01-15T10:30:00Z"
+  },
+  {
+    "id": "2",
+    "name": "Email → GitHub Issue",
+    "description": "Crée une issue GitHub pour chaque email important",
+    "action": {
+      "service": "gmail",
+      "type": "new_email",
+      "config": {
+        "from": "important@example.com"
+      }
+    },
+    "reaction": {
+      "service": "github",
+      "type": "create_issue",
+      "config": {
+        "repository": "support-repo",
+        "title": "Email de {{from}}",
+        "body": "{{email_body}}"
+      }
+    },
+    "enabled": false,
+    "createdAt": "2025-01-10T14:20:00Z",
+    "updatedAt": "2025-01-12T09:15:00Z"
+  }
+]
